@@ -17,8 +17,9 @@ import { EmptyState, ErrorState } from '@/components/ui/state';
 import { useResource } from '@/lib/use-paginated';
 import { useAuth } from '@/lib/auth-context';
 import { CustomerForm, CustomerFormValues } from '@/components/customers/customer-form';
-import { CustomerRow, CustomerTransfer, OrderRow, UserRef } from '@/lib/types';
-import { api } from '@/lib/api-client';
+import { FileUploadButton } from '@/components/shared/file-upload-button';
+import { CustomerRow, CustomerTransfer, DocumentRow, OrderRow, UserRef } from '@/lib/types';
+import { api, absoluteFileUrl } from '@/lib/api-client';
 import { useToast } from '@/lib/toast-context';
 import { errorMessage, formatCurrency, formatDate, formatDateTime } from '@/lib/utils';
 
@@ -81,7 +82,13 @@ export default function CustomerDetailPage() {
         title={customer.name}
         description={customer.customerCode}
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <FileUploadButton
+              label="Upload PO"
+              type="CUSTOMER_PO"
+              customerId={customer.id}
+              onUploaded={() => reload()}
+            />
             {canTransfer && (
               <Button variant="outline" onClick={() => setTransferOpen(true)}>
                 Transfer ownership
@@ -207,6 +214,33 @@ export default function CustomerDetailPage() {
               ))}
             </TBody>
           </Table>
+        )}
+      </Card>
+
+      <Card className="mt-4">
+        <CardHeader>
+          <CardTitle>Documents</CardTitle>
+        </CardHeader>
+        {!customer.documents || customer.documents.length === 0 ? (
+          <EmptyState title="No documents" description="Purchase orders uploaded for this customer will appear here." />
+        ) : (
+          <CardContent className="space-y-2">
+            {customer.documents.map((doc: DocumentRow) => {
+              const url = absoluteFileUrl(doc.url);
+              return (
+                <a
+                  key={doc.id}
+                  href={url ?? '#'}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm hover:bg-surface-hover"
+                >
+                  <span>{doc.fileName ?? doc.type}</span>
+                  <span className="text-xs text-primary">Download</span>
+                </a>
+              );
+            })}
+          </CardContent>
         )}
       </Card>
 

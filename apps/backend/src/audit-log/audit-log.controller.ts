@@ -3,7 +3,8 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { Roles } from '../common/decorators/roles.decorator';
-import { PaginationDto, paginate } from '../common/dto/pagination.dto';
+import { paginate } from '../common/dto/pagination.dto';
+import { ListAuditLogDto } from './dto/list-audit-log.dto';
 
 @ApiTags('audit-log')
 @ApiBearerAuth()
@@ -13,14 +14,10 @@ export class AuditLogController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get()
-  async findAll(
-    @Query() query: PaginationDto,
-    @Query('entityType') entityType?: string,
-    @Query('userId') userId?: string,
-  ) {
+  async findAll(@Query() query: ListAuditLogDto) {
     const where = {
-      ...(entityType ? { entityType } : {}),
-      ...(userId ? { userId } : {}),
+      ...(query.entityType ? { entityType: query.entityType } : {}),
+      ...(query.userId ? { userId: query.userId } : {}),
     };
     const [items, total] = await Promise.all([
       this.prisma.auditLog.findMany({

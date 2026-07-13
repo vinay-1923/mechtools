@@ -19,6 +19,8 @@ import { api, absoluteFileUrl } from '@/lib/api-client';
 import { errorMessage, formatCurrency, formatDate, formatDateTime } from '@/lib/utils';
 import { StatusTimeline } from '@/components/orders/status-timeline';
 import { ReasonDialog, DispatchDialog } from '@/components/orders/action-dialogs';
+import { FileUploadButton } from '@/components/shared/file-upload-button';
+import type { DocumentRow } from '@/lib/types';
 
 type DialogKind = 'approve' | 'reject' | 'cancel' | 'delay' | 'dispatch' | null;
 
@@ -140,6 +142,27 @@ export default function OrderDetailPage() {
               Generate Packing Slip
             </Button>
           </>
+        )}
+        {(isAdmin || isStoreManager) &&
+          ![OrderStatus.PENDING_APPROVAL, OrderStatus.CANCELLED].includes(status) && (
+            <FileUploadButton
+              label="Add Dispatch Photo"
+              type="DISPATCH_PHOTO"
+              orderId={order.id}
+              accept="image/*"
+              onUploaded={async (doc) => {
+                await api.post(`/orders/${order.id}/dispatch/photo`, { photoUrl: doc.url });
+                reload();
+              }}
+            />
+          )}
+        {(isAdmin || isSalesExec) && (
+          <FileUploadButton
+            label="Upload Customer PO"
+            type="CUSTOMER_PO"
+            orderId={order.id}
+            onUploaded={() => reload()}
+          />
         )}
         {isSalesExec && (
           <Button
@@ -281,6 +304,25 @@ export default function OrderDetailPage() {
                   <Row label="Tracking #" value={order.dispatch.trackingNumber ?? '-'} />
                   <Row label="Dispatched on" value={formatDate(order.dispatch.dispatchDate)} />
                   <Row label="Delivered on" value={formatDate(order.dispatch.deliveredAt)} />
+                  {order.dispatch.dispatchPhotos.length > 0 && (
+                    <div className="border-t border-border pt-2">
+                      <p className="mb-1.5 text-xs text-muted-foreground">Dispatch photos</p>
+                      <div className="flex flex-wrap gap-2">
+                        {order.dispatch.dispatchPhotos.map((photo, i) => {
+                          const url = absoluteFileUrl(photo);
+                          return (
+                            <a key={i} href={url ?? '#'} target="_blank" rel="noreferrer">
+                              <img
+                                src={url ?? ''}
+                                alt={`Dispatch photo ${i + 1}`}
+                                className="h-14 w-14 rounded-md border border-border object-cover"
+                              />
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </>
               )}
               {order.remarks && <Row label="Remarks" value={order.remarks} />}

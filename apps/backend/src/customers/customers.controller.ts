@@ -13,10 +13,10 @@ import { CustomersService } from './customers.service';
 import { CreateCustomerDto } from './dto/create-customer.dto';
 import { UpdateCustomerDto } from './dto/update-customer.dto';
 import { TransferCustomerDto } from './dto/transfer-customer.dto';
+import { ListCustomersDto } from './dto/list-customers.dto';
 import { Roles } from '../common/decorators/roles.decorator';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AuthUser } from '../common/interfaces/auth-user.interface';
-import { PaginationDto } from '../common/dto/pagination.dto';
 import { Audit } from '../common/decorators/audit.decorator';
 
 @ApiTags('customers')
@@ -33,12 +33,8 @@ export class CustomersController {
   }
 
   @Get()
-  findAll(
-    @CurrentUser() user: AuthUser,
-    @Query() query: PaginationDto,
-    @Query('salesExecutiveId') salesExecutiveId?: string,
-  ) {
-    return this.customersService.findAll(user, query, salesExecutiveId);
+  findAll(@CurrentUser() user: AuthUser, @Query() query: ListCustomersDto) {
+    return this.customersService.findAll(user, query, query.salesExecutiveId);
   }
 
   @Get(':id')

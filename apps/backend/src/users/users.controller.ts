@@ -12,8 +12,8 @@ import { Role } from '@prisma/client';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { ListUsersDto } from './dto/list-users.dto';
 import { Roles } from '../common/decorators/roles.decorator';
-import { PaginationDto } from '../common/dto/pagination.dto';
 import { Audit } from '../common/decorators/audit.decorator';
 
 @ApiTags('users')
@@ -30,8 +30,8 @@ export class UsersController {
   }
 
   @Get()
-  findAll(@Query() query: PaginationDto, @Query('role') role?: Role) {
-    return this.usersService.findAll(query, role);
+  findAll(@Query() query: ListUsersDto) {
+    return this.usersService.findAll(query, query.role);
   }
 
   @Get('sales-executives')

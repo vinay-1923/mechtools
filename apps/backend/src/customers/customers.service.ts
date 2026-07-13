@@ -106,6 +106,7 @@ export class CustomersService {
       include: {
         salesExecutive: { select: { id: true, name: true, email: true } },
         createdBy: { select: { id: true, name: true } },
+        documents: { orderBy: { createdAt: 'desc' } },
         _count: { select: { orders: true, visits: true } },
       },
     });

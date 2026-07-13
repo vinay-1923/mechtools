@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 import { GpsService } from './gps.service';
 import { CheckInDto, CheckOutDto, GeoPointDto } from './dto/gps.dto';
+import { ListVisitsDto } from './dto/list-visits.dto';
 import { Roles } from '../common/decorators/roles.decorator';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AuthUser } from '../common/interfaces/auth-user.interface';
@@ -62,14 +63,9 @@ export class GpsController {
 
   @Get('visits')
   @Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.SALES_EXECUTIVE)
-  visits(
-    @CurrentUser() user: AuthUser,
-    @Query() query: PaginationDto,
-    @Query('customerId') customerId?: string,
-    @Query('salesExecutiveId') salesExecutiveId?: string,
-  ) {
+  visits(@CurrentUser() user: AuthUser, @Query() query: ListVisitsDto) {
     const scopedSalesExecutiveId =
-      user.role === Role.SALES_EXECUTIVE ? user.id : salesExecutiveId;
-    return this.gpsService.visitHistory(scopedSalesExecutiveId, query, customerId);
+      user.role === Role.SALES_EXECUTIVE ? user.id : query.salesExecutiveId;
+    return this.gpsService.visitHistory(scopedSalesExecutiveId, query, query.customerId);
   }
 }

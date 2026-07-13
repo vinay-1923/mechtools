@@ -9,10 +9,10 @@ import {
   StockOutDto,
   StockTransferDto,
 } from './dto/stock-movement.dto';
+import { ListStockHistoryDto } from './dto/list-stock-history.dto';
 import { Roles } from '../common/decorators/roles.decorator';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AuthUser } from '../common/interfaces/auth-user.interface';
-import { PaginationDto } from '../common/dto/pagination.dto';
 import { Audit } from '../common/decorators/audit.decorator';
 
 @ApiTags('inventory')
@@ -62,11 +62,7 @@ export class InventoryController {
   }
 
   @Get('history')
-  history(
-    @Query() query: PaginationDto,
-    @Query('productId') productId?: string,
-    @Query('warehouseId') warehouseId?: string,
-  ) {
-    return this.inventoryService.history(query, productId, warehouseId);
+  history(@Query() query: ListStockHistoryDto) {
+    return this.inventoryService.history(query, query.productId, query.warehouseId);
   }
 }

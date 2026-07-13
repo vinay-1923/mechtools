@@ -104,6 +104,20 @@ export function ChevronDownIcon(props: IconProps) {
     </svg>
   );
 }
+export function NotificationsIcon(props: IconProps) {
+  return (
+    <svg className={base} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75} {...props}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+    </svg>
+  );
+}
+export function AuditIcon(props: IconProps) {
+  return (
+    <svg className={base} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75} {...props}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75M3.75 6.75h16.5M4.5 3.75h15a.75.75 0 01.75.75v15a.75.75 0 01-.75.75h-15a.75.75 0 01-.75-.75v-15a.75.75 0 01.75-.75z" />
+    </svg>
+  );
+}
 
 export const NAV_ICON_MAP = {
   dashboard: DashboardIcon,
@@ -115,4 +129,6 @@ export const NAV_ICON_MAP = {
   reports: ReportsIcon,
   users: UsersIcon,
   settings: SettingsIcon,
+  notifications: NotificationsIcon,
+  audit: AuditIcon,
 } as const;

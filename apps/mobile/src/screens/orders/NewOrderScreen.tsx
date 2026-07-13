@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { useAsync } from '../../hooks/useAsync';
 import { customersApi } from '../../api/customers';
@@ -22,6 +22,7 @@ export function NewOrderScreen({ route, navigation }: MainStackScreenProps<'NewO
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
   const [customerSearch, setCustomerSearch] = useState('');
   const [productSearch, setProductSearch] = useState('');
+  const [categoryId, setCategoryId] = useState<string | null>(null);
   const [cart, setCart] = useState<Record<string, CartLine>>({});
   const [remarks, setRemarks] = useState('');
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -57,9 +58,17 @@ export function NewOrderScreen({ route, navigation }: MainStackScreenProps<'NewO
     error: productsError,
     refresh: refreshProducts,
   } = useAsync(
-    () => productsApi.list({ page: 1, limit: 100, search: productSearch.trim() || undefined }),
-    [productSearch],
+    () =>
+      productsApi.list({
+        page: 1,
+        limit: 100,
+        search: productSearch.trim() || undefined,
+        categoryId: categoryId ?? undefined,
+      }),
+    [productSearch, categoryId],
   );
+
+  const { data: categories } = useAsync(() => productsApi.categories(), []);
 
   const cartLines = useMemo(() => Object.values(cart), [cart]);
   const cartTotal = useMemo(
@@ -174,6 +183,24 @@ export function NewOrderScreen({ route, navigation }: MainStackScreenProps<'NewO
         <TextField label="Search Products" placeholder="Name or SKU…" value={productSearch} onChangeText={setProductSearch} />
       </View>
 
+      {categories && categories.length > 0 ? (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.sm }}
+        >
+          <FilterChip label="All Categories" active={categoryId === null} onPress={() => setCategoryId(null)} />
+          {categories.map((c) => (
+            <FilterChip
+              key={c.id}
+              label={c.name}
+              active={categoryId === c.id}
+              onPress={() => setCategoryId(c.id)}
+            />
+          ))}
+        </ScrollView>
+      ) : null}
+
       {loadingProducts && !productsPage ? (
         <LoadingState />
       ) : productsError && !productsPage ? (
@@ -239,6 +266,26 @@ export function NewOrderScreen({ route, navigation }: MainStackScreenProps<'NewO
         <Button title="Place Order" onPress={onSubmit} loading={isSubmitting} disabled={cartLines.length === 0} />
       </View>
     </KeyboardAvoidingView>
+  );
+}
+
+function FilterChip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
+  const { colors, radius, spacing } = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      style={{
+        paddingHorizontal: spacing.md,
+        paddingVertical: 8,
+        borderRadius: radius.pill,
+        backgroundColor: active ? colors.primary : colors.surfaceAlt,
+        marginRight: spacing.sm,
+      }}
+    >
+      <Text style={{ color: active ? colors.primaryText : colors.textSecondary, fontWeight: '600', fontSize: 13 }}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
 

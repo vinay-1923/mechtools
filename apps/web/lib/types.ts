@@ -26,6 +26,7 @@ export interface CustomerRow {
   createdBy?: UserRef | null;
   createdAt?: string;
   _count?: { orders: number; visits?: number };
+  documents?: DocumentRow[];
 }
 
 export interface CustomerTransfer {
@@ -200,4 +201,29 @@ export interface VisitRow {
   checkOutLat?: number | null;
   checkOutLng?: number | null;
   notes?: string | null;
+}
+
+export interface WhatsappNotificationRow {
+  id: string;
+  orderId?: string | null;
+  order?: { orderNumber: string } | null;
+  customerId?: string | null;
+  phone: string;
+  eventType: string;
+  message: string;
+  status: 'PENDING' | 'SENT' | 'FAILED';
+  sentAt?: string | null;
+  error?: string | null;
+  createdAt: string;
+}
+
+export interface AuditLogRow {
+  id: string;
+  userId?: string | null;
+  user?: UserRef & { role?: string };
+  action: string;
+  entityType: string;
+  entityId?: string | null;
+  ipAddress?: string | null;
+  createdAt: string;
 }

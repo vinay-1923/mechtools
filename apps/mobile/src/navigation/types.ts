@@ -14,6 +14,7 @@ export type MainStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
   CustomerDetail: { customerId: string };
   AddCustomer: undefined;
+  EditCustomer: { customerId: string };
   NewOrder: { customerId?: string };
   OrderDetail: { orderId: string };
 };

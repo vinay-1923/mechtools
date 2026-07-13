@@ -152,11 +152,19 @@ export function CustomerDetailScreen({ route, navigation }: MainStackScreenProps
         {customer.gstNumber ? <InfoRow label="GST" value={customer.gstNumber} /> : null}
       </Card>
 
-      <Button
-        title="Create Order"
-        onPress={() => navigation.navigate('NewOrder', { customerId })}
-        style={{ marginBottom: spacing.lg }}
-      />
+      <View style={{ flexDirection: 'row', marginBottom: spacing.lg }}>
+        <Button
+          title="Create Order"
+          onPress={() => navigation.navigate('NewOrder', { customerId })}
+          style={{ flex: 1, marginRight: spacing.sm }}
+        />
+        <Button
+          title="Edit"
+          variant="secondary"
+          onPress={() => navigation.navigate('EditCustomer', { customerId })}
+          style={{ flex: 1 }}
+        />
+      </View>
 
       <Card style={{ marginBottom: spacing.lg }}>
         <Text style={[styles.sectionTitle, { color: colors.text }]}>Site Visit</Text>

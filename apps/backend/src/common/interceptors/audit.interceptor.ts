@@ -36,8 +36,18 @@ export class AuditInterceptor implements NestInterceptor {
 
     return next.handle().pipe(
       tap((result) => {
+        // TransformInterceptor may have already wrapped the payload in
+        // {success, data} by the time this runs — unwrap so the stored
+        // audit record reflects the actual entity, not the envelope.
+        const payload =
+          result && typeof result === 'object' && 'data' in result && 'success' in result
+            ? (result as { data: unknown }).data
+            : result;
         const entityId =
-          result?.id ?? request.params?.id ?? request.params?.customerId;
+          (payload as any)?.id ??
+          request.params?.id ??
+          request.params?.orderId ??
+          request.params?.customerId;
         this.prisma.auditLog
           .create({
             data: {
@@ -45,7 +55,7 @@ export class AuditInterceptor implements NestInterceptor {
               action: meta.action,
               entityType: meta.entityType,
               entityId: entityId ? String(entityId) : null,
-              newValue: this.safeJson(result),
+              newValue: this.safeJson(payload),
               ipAddress: request.ip,
             },
           })

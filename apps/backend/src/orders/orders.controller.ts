@@ -8,7 +8,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { OrderStatus, Role } from '@prisma/client';
+import { Role } from '@prisma/client';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import {
@@ -17,10 +17,10 @@ import {
   DelayOrderDto,
   RejectOrderDto,
 } from './dto/order-actions.dto';
+import { ListOrdersDto } from './dto/list-orders.dto';
 import { Roles } from '../common/decorators/roles.decorator';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AuthUser } from '../common/interfaces/auth-user.interface';
-import { PaginationDto } from '../common/dto/pagination.dto';
 import { Audit } from '../common/decorators/audit.decorator';
 
 @ApiTags('orders')
@@ -45,14 +45,12 @@ export class OrdersController {
   }
 
   @Get()
-  findAll(
-    @CurrentUser() user: AuthUser,
-    @Query() query: PaginationDto,
-    @Query('status') status?: OrderStatus,
-    @Query('customerId') customerId?: string,
-    @Query('salesExecutiveId') salesExecutiveId?: string,
-  ) {
-    return this.ordersService.findAll(user, query, { status, customerId, salesExecutiveId });
+  findAll(@CurrentUser() user: AuthUser, @Query() query: ListOrdersDto) {
+    return this.ordersService.findAll(user, query, {
+      status: query.status,
+      customerId: query.customerId,
+      salesExecutiveId: query.salesExecutiveId,
+    });
   }
 
   @Get(':id')

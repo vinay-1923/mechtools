@@ -13,10 +13,10 @@ import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { CreateCategoryDto } from './dto/create-category.dto';
+import { ListProductsDto } from './dto/list-products.dto';
 import { Roles } from '../common/decorators/roles.decorator';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AuthUser } from '../common/interfaces/auth-user.interface';
-import { PaginationDto } from '../common/dto/pagination.dto';
 import { Audit } from '../common/decorators/audit.decorator';
 
 @ApiTags('products')
@@ -58,12 +58,8 @@ export class ProductsController {
     Role.STORE_MANAGER,
     Role.CUSTOMER,
   )
-  findAll(
-    @CurrentUser() user: AuthUser,
-    @Query() query: PaginationDto,
-    @Query('categoryId') categoryId?: string,
-  ) {
-    return this.productsService.findAll(query, user.role, categoryId);
+  findAll(@CurrentUser() user: AuthUser, @Query() query: ListProductsDto) {
+    return this.productsService.findAll(query, user.role, query.categoryId);
   }
 
   @Get(':id')

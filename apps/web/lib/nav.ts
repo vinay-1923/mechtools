@@ -4,7 +4,18 @@ export interface NavItem {
   label: string;
   href: string;
   roles: Role[];
-  icon: 'dashboard' | 'customers' | 'orders' | 'inventory' | 'dispatch' | 'gps' | 'reports' | 'users' | 'settings';
+  icon:
+    | 'dashboard'
+    | 'customers'
+    | 'orders'
+    | 'inventory'
+    | 'dispatch'
+    | 'gps'
+    | 'reports'
+    | 'users'
+    | 'settings'
+    | 'notifications'
+    | 'audit';
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -51,10 +62,22 @@ export const NAV_ITEMS: NavItem[] = [
     icon: 'reports',
   },
   {
+    label: 'Notifications',
+    href: '/dashboard/notifications',
+    roles: [Role.SUPER_ADMIN, Role.ADMIN],
+    icon: 'notifications',
+  },
+  {
     label: 'Users',
     href: '/dashboard/users',
     roles: [Role.SUPER_ADMIN],
     icon: 'users',
+  },
+  {
+    label: 'Audit Log',
+    href: '/dashboard/audit-log',
+    roles: [Role.SUPER_ADMIN],
+    icon: 'audit',
   },
   {
     label: 'Settings',
