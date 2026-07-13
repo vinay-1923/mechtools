@@ -98,7 +98,9 @@ Store Managers only ever see orders with status `APPROVED` or later (never
 ## Documents (`/documents`) — staff only
 
 `POST /upload` (multipart `file` + `type`, one of `CUSTOMER_PO`, `VISIT_PHOTO`,
-`DISPATCH_PHOTO`, plus optional `orderId`/`customerId`/`visitId`)
+`DISPATCH_PHOTO`, plus optional `orderId`/`customerId`/`visitId`). Max file
+size 15MB; allowed types are JPEG/PNG/WebP/HEIC images, PDF, and Word/Excel
+documents — anything else is rejected with 400.
 
 ## GPS / Field Sales (`/gps`) — Sales Executive (own data); Admin+ for `/live`
 
