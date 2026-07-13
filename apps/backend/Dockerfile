@@ -5,6 +5,11 @@ FROM node:20-alpine AS deps
 WORKDIR /repo
 COPY package.json package-lock.json ./
 COPY apps/backend/package.json apps/backend/package.json
+# apps/web's package.json is copied too (even though this image never
+# installs its dependencies) — without the full workspace topology on disk,
+# `npm ci --workspace` fails to hoist shared devDependencies like
+# typescript/@nestjs/cli/prisma into node_modules/.bin at all.
+COPY apps/web/package.json apps/web/package.json
 COPY packages/shared/package.json packages/shared/package.json
 RUN npm ci --workspace apps/backend --workspace packages/shared --include-workspace-root
 

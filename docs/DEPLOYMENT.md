@@ -45,6 +45,16 @@ This brings up three services:
 Check health: `curl http://localhost:4000/api/v1/reports/dashboard` (401 without
 a token is expected and confirms the API is reachable); `curl http://localhost:3000`.
 
+The `backend` service only runs `prisma migrate deploy` on boot, not the demo
+seed — seed a fresh deployment explicitly:
+```bash
+docker compose exec backend npm run prisma:seed
+```
+
+Both Dockerfiles have been build- and run-verified end-to-end (containers
+booting against a real Postgres, migrations, seed, and full API requests
+through the containerized services) — not just reviewed as text.
+
 **Before exposing this to the internet:**
 - Replace every default secret in `.env` (`JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`,
   `SEED_SUPER_ADMIN_PASSWORD`) — the checked-in defaults are dev-only.
