@@ -89,10 +89,12 @@ to keep the test setup lightweight for this app's size. `npx expo export
 --platform android` is the practical smoke test for "does the whole app
 still bundle" (see the root README's verification steps).
 
+A search icon in the header (every tab) opens a global search screen
+(`GET /search?q=`) across the sales executive's own customers and orders,
+tapping through to the matching detail screen.
+
 ## What's stubbed / not wired
 
-- `GET /search?q=` (global search) — not wired; each tab has its own
-  local search instead.
 - Anything Admin/Store-Manager/Super-Admin-only (order approve/reject/
   cancel/delay/priority, inventory, users, WhatsApp, most of `/reports`,
   audit log, `GET /gps/live`) — intentionally out of scope per the spec

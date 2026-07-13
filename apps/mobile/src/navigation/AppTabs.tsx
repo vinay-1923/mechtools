@@ -1,4 +1,5 @@
 import React from 'react';
+import { Pressable } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { TabParamList } from './types';
@@ -24,11 +25,20 @@ export function AppTabs() {
 
   return (
     <Tab.Navigator
-      screenOptions={({ route }) => ({
+      screenOptions={({ route, navigation }) => ({
         headerShown: true,
         headerStyle: { backgroundColor: colors.surface },
         headerTitleStyle: { color: colors.text },
         headerShadowVisible: false,
+        headerRight: () => (
+          <Pressable
+            onPress={() => (navigation as any).navigate('Search')}
+            hitSlop={12}
+            style={{ marginRight: 16 }}
+          >
+            <Ionicons name="search" size={22} color={colors.text} />
+          </Pressable>
+        ),
         tabBarStyle: { backgroundColor: colors.tabBar, borderTopColor: colors.border },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.tabInactive,

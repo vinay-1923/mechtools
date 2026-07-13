@@ -17,6 +17,7 @@ export type MainStackParamList = {
   EditCustomer: { customerId: string };
   NewOrder: { customerId?: string };
   OrderDetail: { orderId: string };
+  Search: undefined;
 };
 
 export type AuthStackParamList = {

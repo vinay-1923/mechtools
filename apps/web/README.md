@@ -33,16 +33,18 @@ Executive, and Store Manager variants — see `docs/API.md`.
 ## Testing
 
 ```bash
-npm run build       # production build + type check
-npm run test:e2e     # Playwright smoke tests against a running stack
+npm run test         # Vitest — pure logic in lib/utils.ts
+npm run build        # production build + type check
+npm run test:e2e      # Playwright smoke tests against a running stack
 ```
 
-`test:e2e` requires the backend (migrated + seeded) and this app both
-already running — see `e2e/README.md` for the exact steps. The suite covers
-staff login/logout, route guarding, and navigation across every dashboard
-module, including regression coverage for a pagination-filter bug this
-project hit in development (see `docs/ARCHITECTURE.md`).
-
-There is currently no component-level unit test suite for the web app —
-correctness here is covered by the e2e suite (real browser, real backend)
-plus TypeScript's static checking on every build.
+`npm run test` covers pure formatting/validation helpers (`lib/utils.ts`) —
+fast, no server required. `test:e2e` requires the backend (migrated +
+seeded) and this app both already running — see `e2e/README.md` for the
+exact steps. The e2e suite covers staff login/logout, route guarding, and
+navigation across every dashboard module, including regression coverage for
+a pagination-filter bug this project hit in development (see
+`docs/ARCHITECTURE.md`). There is no component-level (React Testing
+Library) suite yet — component correctness is covered by the e2e suite
+(real browser, real backend) plus TypeScript's static checking on every
+build.

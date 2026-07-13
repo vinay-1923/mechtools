@@ -8,6 +8,7 @@ import { AddCustomerScreen } from '../screens/customers/AddCustomerScreen';
 import { EditCustomerScreen } from '../screens/customers/EditCustomerScreen';
 import { NewOrderScreen } from '../screens/orders/NewOrderScreen';
 import { OrderDetailScreen } from '../screens/orders/OrderDetailScreen';
+import { SearchScreen } from '../screens/search/SearchScreen';
 
 const Stack = createNativeStackNavigator<MainStackParamList>();
 
@@ -29,6 +30,7 @@ export function MainNavigator() {
       <Stack.Screen name="EditCustomer" component={EditCustomerScreen} options={{ title: 'Edit Customer' }} />
       <Stack.Screen name="NewOrder" component={NewOrderScreen} options={{ title: 'New Order' }} />
       <Stack.Screen name="OrderDetail" component={OrderDetailScreen} options={{ title: 'Order' }} />
+      <Stack.Screen name="Search" component={SearchScreen} options={{ title: 'Search' }} />
     </Stack.Navigator>
   );
 }
