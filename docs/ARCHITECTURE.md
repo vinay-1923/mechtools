@@ -53,7 +53,8 @@ AppModule
 ├── WhatsappModule       provider-agnostic notification dispatch (mock/cloud)
 ├── ReportsModule        dashboards, named reports, Excel export
 ├── SearchModule         global search fanning out across scoped modules
-└── AuditLogModule       read access to the AuditLog table (Super Admin only)
+├── AuditLogModule       read access to the AuditLog table (Super Admin only)
+└── HealthModule         /health (liveness) + /health/ready (DB check) — public, for load balancers
 ```
 
 Cross-module dependencies are deliberately shallow and one-directional where

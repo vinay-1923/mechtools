@@ -42,8 +42,9 @@ This brings up three services:
 | `backend` | 4000 | Runs `prisma migrate deploy` on boot, then the compiled server. Uploaded files persist in the `uploads` volume. |
 | `web` | 3000 | Built with `NEXT_PUBLIC_API_URL` baked in at build time — rebuild the image if the backend's public URL changes |
 
-Check health: `curl http://localhost:4000/api/v1/reports/dashboard` (401 without
-a token is expected and confirms the API is reachable); `curl http://localhost:3000`.
+Check health: `curl http://localhost:4000/api/v1/health/ready` (checks the API
+and its database connection, no auth required); `curl http://localhost:3000`.
+Point your load balancer / ECS target group health check at `/api/v1/health/ready`.
 
 The `backend` service only runs `prisma migrate deploy` on boot, not the demo
 seed — seed a fresh deployment explicitly:

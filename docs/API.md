@@ -24,7 +24,17 @@ Interactive Swagger UI: `http://localhost:4000/api/docs` (served by the running 
   Sales Executive's `GET /customers` only ever returns rows where `salesExecutiveId`
   matches their own user id, regardless of query params.
 
+## Health (`/health`) — public, no rate limit
+
+`GET /health` — liveness, always 200 if the process is up.
+`GET /health/ready` — readiness, also pings the database; use this for load
+balancer / orchestrator health checks rather than an authenticated endpoint.
+
 ## Auth (`/auth`) — all public
+
+Login and OTP endpoints carry a stricter per-IP rate limit than the global
+120/min default: `staff/login` and `customer/otp/verify` at 10/min,
+`customer/otp/request` at 5/min.
 
 | Method | Path | Body | Notes |
 |---|---|---|---|
