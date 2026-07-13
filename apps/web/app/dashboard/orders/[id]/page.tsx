@@ -232,7 +232,46 @@ export default function OrderDetailPage() {
               <Row label="Expected dispatch" value={formatDate(order.expectedDispatchDate)} />
               {order.delayReason && <Row label="Delay reason" value={order.delayReason} />}
               {order.rejectedReason && <Row label="Rejection reason" value={order.rejectedReason} />}
-              <Row label="Priority" value={String(order.dispatchPriority)} />
+              {isAdmin && ![OrderStatus.DELIVERED, OrderStatus.CANCELLED].includes(status) ? (
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-muted-foreground">Dispatch priority</span>
+                  <div className="flex items-center gap-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-6 w-6 p-0"
+                      loading={busy === 'priority-down'}
+                      onClick={() =>
+                        runAction(
+                          'priority-down',
+                          () => api.patch(`/orders/${order.id}/priority`, { priority: Math.max(0, order.dispatchPriority - 1) }),
+                          'Priority updated',
+                        )
+                      }
+                    >
+                      -
+                    </Button>
+                    <span className="w-6 text-center font-medium">{order.dispatchPriority}</span>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-6 w-6 p-0"
+                      loading={busy === 'priority-up'}
+                      onClick={() =>
+                        runAction(
+                          'priority-up',
+                          () => api.patch(`/orders/${order.id}/priority`, { priority: order.dispatchPriority + 1 }),
+                          'Priority updated',
+                        )
+                      }
+                    >
+                      +
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Row label="Priority" value={String(order.dispatchPriority)} />
+              )}
               {order.dispatch && (
                 <>
                   <Row label="Challan #" value={order.dispatch.challanNumber ?? '-'} />
