@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "postinstall": "node scripts/fix-styled-jsx-react.js"
+    "postinstall": "node scripts/fix-styled-jsx-react.js",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@mechtools/shared": "*",
@@ -19,6 +20,7 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.48.2",
     "@types/node": "^20.14.0",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",

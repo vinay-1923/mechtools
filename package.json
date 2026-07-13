@@ -16,6 +16,8 @@
     "build:web": "npm run build --workspace apps/web",
     "build:shared": "npm run build --workspace packages/shared",
     "test:backend": "npm run test --workspace apps/backend",
+    "test:web:e2e": "npm run test:e2e --workspace apps/web",
+    "test:mobile": "npm run test --workspace apps/mobile",
     "lint": "npm run lint --workspace apps/backend && npm run lint --workspace apps/web",
     "prisma:generate": "npm run prisma:generate --workspace apps/backend",
     "prisma:migrate": "npm run prisma:migrate --workspace apps/backend",

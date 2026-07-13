@@ -66,19 +66,31 @@ single-role field app by design.
   distance per visit, only for duty logs).
 - **Profile tab** — user info, logout (`POST /auth/logout`, clears local
   session either way).
+- **Edit Customer** — reachable from the customer detail screen; shares its
+  form with "Add Customer" via `src/components/CustomerForm.tsx`
+  (`PATCH /customers/:id`).
+- **Category filter** on the New Order product browser
+  (`GET /products/categories`), alongside the existing text search.
 
 Every list/detail screen has a loading skeleton, an error state with a
 **Retry** button (not a silent failure), and an empty state — this targets
 a field app on unreliable connections.
 
+## Testing
+
+```bash
+npm test        # jest unit tests for src/utils (validation, geo/haversine)
+npm run typecheck
+```
+
+Unit tests cover pure logic only (phone/email validation, distance
+calculation) — deliberately not `jest-expo`/React Native component testing,
+to keep the test setup lightweight for this app's size. `npx expo export
+--platform android` is the practical smoke test for "does the whole app
+still bundle" (see the root README's verification steps).
+
 ## What's stubbed / not wired
 
-- `PATCH /customers/:id` (edit customer) — implemented in `src/api/customers.ts`
-  but no edit-customer screen was built (spec only asked for the "Add
-  Customer" form).
-- `GET /products/categories` — implemented in `src/api/products.ts` but the
-  New Order product browser doesn't yet expose a category filter (just
-  search).
 - `GET /search?q=` (global search) — not wired; each tab has its own
   local search instead.
 - Anything Admin/Store-Manager/Super-Admin-only (order approve/reject/

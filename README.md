@@ -58,8 +58,18 @@ enforced server-side in the service layer, not just hidden in the UI.
 ## Tests
 
 ```bash
-npm run test:backend
+npm run test:backend      # 42 unit tests (Jest)
+npm run test:web:e2e      # Playwright, needs backend+web running (see apps/web/e2e/README.md)
+npm run test:mobile       # utils unit tests (Jest)
 ```
 
-Unit tests cover the security-sensitive paths: staff login, customer OTP
-verification, and the ownership-scoping rules in `CustomersService`/`OrdersService`.
+- **Backend** — auth (staff login, customer OTP), the ownership-scoping rules
+  in `CustomersService`/`OrdersService`, the multi-warehouse stock
+  reservation/release/fulfillment ledger in `InventoryService`, the
+  status-transition guards in `DispatchService`, and the duty/visit guards
+  and haversine distance calculation in `GpsService`.
+- **Web** — Playwright smoke tests against the real running stack (not
+  mocks): staff login/logout, route guarding, and navigation across every
+  dashboard module. See `apps/web/e2e/README.md`.
+- **Mobile** — Jest unit tests for the pure validation/geo utility functions.
+  See `apps/mobile/README.md`.

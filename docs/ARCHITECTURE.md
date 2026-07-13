@@ -107,6 +107,28 @@ notification sending never blocks or fails the underlying state transition
 (failures are caught and recorded as `WhatsappNotification.status = FAILED`,
 resendable by an Admin).
 
+## A gotcha worth documenting: list-endpoint query DTOs
+
+Every paginated list endpoint validates its query string with a DTO via
+`ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })` (set
+globally in `main.ts`). If a controller method mixes a whole-object
+`@Query() query: PaginationDto` with *additional* individual
+`@Query('someFilter')` params, Nest still validates the **entire** raw query
+string against `PaginationDto` for that first parameter — and rejects the
+request the moment `someFilter` is actually present, because `PaginationDto`
+doesn't declare it and `forbidNonWhitelisted` is on. This shipped once (it
+silently broke the web dashboard's order-status filter chips) before being
+caught by the Playwright e2e suite and a live `curl` sweep of every
+filtered endpoint.
+
+**The fix, and the pattern to follow for any new filtered list endpoint:**
+give the route its own DTO extending `PaginationDto` with the extra fields
+declared and validated (see `orders/dto/list-orders.dto.ts`,
+`customers/dto/list-customers.dto.ts`, etc.), and read every field — including
+`page`/`limit`/`search` — off that single validated object. Never split a
+list endpoint's query params across `@Query() query: PaginationDto` plus
+separate `@Query('x')` decorators on the same handler.
+
 ## Frontend architecture (`apps/web`)
 
 Next.js App Router, two route groups sharing one auth/token layer:
