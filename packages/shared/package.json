@@ -1,0 +1,15 @@
+{
+  "name": "@mechtools/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared TypeScript types/enums for MECHTOOLS web, mobile and backend clients",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

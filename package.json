@@ -1,0 +1,27 @@
+{
+  "name": "mechtools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MECHTOOLS - Order, Customer & Dispatch Management Platform for MECHFORCE",
+  "workspaces": [
+    "apps/backend",
+    "apps/web",
+    "apps/mobile",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:backend": "npm run start:dev --workspace apps/backend",
+    "dev:web": "npm run dev --workspace apps/web",
+    "build:backend": "npm run build --workspace apps/backend",
+    "build:web": "npm run build --workspace apps/web",
+    "build:shared": "npm run build --workspace packages/shared",
+    "test:backend": "npm run test --workspace apps/backend",
+    "lint": "npm run lint --workspace apps/backend && npm run lint --workspace apps/web",
+    "prisma:generate": "npm run prisma:generate --workspace apps/backend",
+    "prisma:migrate": "npm run prisma:migrate --workspace apps/backend",
+    "prisma:seed": "npm run prisma:seed --workspace apps/backend"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

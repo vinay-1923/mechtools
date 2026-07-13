@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.next
+**/coverage
+**/uploads
+.git
+*.md
+apps/mobile
+apps/backend/.env
+apps/web/.env.local
